@@ -29,26 +29,23 @@ function App() {
   return (
     <div className={`min-h-screen flex flex-col ${darkMode ? 'dark' : ''}`}>
       <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
-      <main className="flex-grow container mx-auto px-4 py-8">
-        <div className="flex justify-between items-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
-            Portfolio Analytics Dashboard
-          </h1>
-          <button
-            onClick={() => setDarkMode(!darkMode)}
-            className="btn-primary"
-          >
-            {darkMode ? '☀️' : '🌙'}
-          </button>
-        </div>
-        <div className="space-y-6">
-          <div className="card"><OverviewCards /></div>
-          <div className="card"><AllocationCharts /></div>
-          <div className="card"><PerformanceChart /></div>
-          <div className="card"><TopPerformers /></div>
-          <div className="card"><HoldingsTable /></div>
-        </div>
-      </main>
+      <main className="flex-grow container mx-auto px-4 py-8 scroll-smooth">
+  <div className="flex justify-between items-center mb-8">
+    <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+      Portfolio Analytics Dashboard
+    </h1>
+   
+  </div>
+
+  <div className="space-y-6">
+    <div id="dashboard" className="card scroll-mt-20"><OverviewCards /></div>
+    <div id="portfolio" className="card scroll-mt-20"><AllocationCharts /></div>
+    <div id="reports" className="card scroll-mt-20"><PerformanceChart /></div>
+    <div id="top-performers" className="card scroll-mt-20"><TopPerformers /></div>
+    <div id="settings" className="card scroll-mt-20"><HoldingsTable /></div>
+  </div>
+</main>
+
       <Footer />
     </div>
   );

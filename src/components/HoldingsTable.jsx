@@ -2,6 +2,7 @@ import React, { useState, useMemo } from "react";
 import PropTypes from "prop-types";
 import { usePortfolioHoldings } from "../hooks/usePortfolioData";
 import { Skeleton } from "./Skeleton";
+import { motion, AnimatePresence } from "framer-motion";
 
 const HoldingsTable = () => {
   const { data, isLoading, error } = usePortfolioHoldings();
@@ -58,17 +59,31 @@ const HoldingsTable = () => {
   if (isLoading) return <Skeleton className="h-64 rounded-xl" />;
 
   return (
-    <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 mb-8">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-4">
-        <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-200">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="bg-white/80 dark:bg-gray-800/80 p-6 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 mb-8 backdrop-blur-sm"
+    >
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+        <motion.h2 
+          whileHover={{ scale: 1.01 }}
+          className="text-xl font-bold text-gray-800 dark:text-white flex items-center"
+        >
+          <span className="bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-300 rounded-full w-8 h-8 flex items-center justify-center mr-3">
+            📊
+          </span>
           Your Holdings
-        </h2>
-        <div className="w-full sm:w-64">
+        </motion.h2>
+        
+        <motion.div 
+          whileHover={{ scale: 1.01 }}
+          className="w-full sm:w-64"
+        >
           <div className="relative">
             <input
               type="text"
               placeholder="Search holdings..."
-              className="w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white"
+              className="w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700/80 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white transition-all duration-200"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
@@ -86,7 +101,7 @@ const HoldingsTable = () => {
               </svg>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       <div className="overflow-x-auto">
@@ -138,69 +153,174 @@ const HoldingsTable = () => {
             </tr>
           </thead>
           <tbody className="bg-white divide-y divide-gray-200 dark:bg-gray-800 dark:divide-gray-700">
-            {sortedData.map((holding, index) => (
-              <tr
-                key={`${holding.symbol}-${index}`}
-                className="hover:bg-gray-50 dark:hover:bg-gray-700"
-              >
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
-                  {holding.symbol}
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-                  {holding.name}
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-                  {holding.quantity}
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-                  {formatCurrency(holding.avgPrice)}
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-                  {formatCurrency(holding.currentPrice)}
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-                  {formatCurrency(holding.value)}
-                </td>
-                <td
-                  className={`px-6 py-4 whitespace-nowrap text-sm font-medium ${
-                    holding.gainLoss >= 0
-                      ? "text-green-600 dark:text-green-400"
-                      : "text-red-600 dark:text-red-400"
-                  }`}
+            <AnimatePresence>
+              {sortedData.map((holding, index) => (
+                <motion.tr
+                  key={`${holding.symbol}-${index}`}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.2 }}
+                  className="hover:bg-gray-50 dark:hover:bg-gray-700/50"
                 >
-                  {formatCurrency(holding.gainLoss)} (
-                  {formatPercentage(holding.gainLossPercent)})
-                </td>
-              </tr>
-            ))}
+                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
+                    {holding.symbol}
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600 dark:text-gray-300">
+                    {holding.name}
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                    {holding.quantity}
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                    {formatCurrency(holding.avgPrice)}
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                    {formatCurrency(holding.currentPrice)}
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-700 dark:text-gray-200">
+                    {formatCurrency(holding.value)}
+                  </td>
+                  <td
+                    className={`px-6 py-4 whitespace-nowrap text-sm font-medium ${
+                      holding.gainLoss >= 0
+                        ? "text-green-600 dark:text-green-400"
+                        : "text-red-600 dark:text-red-400"
+                    }`}
+                  >
+                    <div className="flex items-center">
+                      {formatCurrency(holding.gainLoss)}
+                      <span className="ml-1 text-xs opacity-80">
+                        ({formatPercentage(holding.gainLossPercent)})
+                      </span>
+                      {holding.gainLoss >= 0 ? (
+                        <svg
+                          className="w-4 h-4 ml-1"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M5 15l7-7 7 7"
+                          />
+                        </svg>
+                      ) : (
+                        <svg
+                          className="w-4 h-4 ml-1"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M19 9l-7 7-7-7"
+                          />
+                        </svg>
+                      )}
+                    </div>
+                  </td>
+                </motion.tr>
+              ))}
+            </AnimatePresence>
           </tbody>
         </table>
       </div>
 
       {sortedData.length === 0 && (
-        <div className="text-center py-8 text-gray-500 dark:text-gray-400">
-          No holdings match your search criteria
-        </div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="text-center py-12 text-gray-500 dark:text-gray-400"
+        >
+          <svg
+            className="w-12 h-12 mx-auto text-gray-400"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={1}
+              d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
+          </svg>
+          <p className="mt-2">No holdings match your search criteria</p>
+          <p className="text-sm mt-1">Try adjusting your search query</p>
+        </motion.div>
       )}
-    </div>
+    </motion.div>
   );
 };
 
 const TableHeader = ({ title, sortKey, sortConfig, requestSort }) => {
+  const [isHovered, setIsHovered] = useState(false);
+
   const getSortIndicator = () => {
-    if (sortConfig.key !== sortKey) return null;
-    return sortConfig.direction === "ascending" ? "↑" : "↓";
+    if (sortConfig.key !== sortKey) {
+      return isHovered ? (
+        <svg
+          className="w-3 h-3 ml-1 text-gray-400"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"
+          />
+        </svg>
+      ) : null;
+    }
+    return sortConfig.direction === "ascending" ? (
+      <svg
+        className="w-3 h-3 ml-1 text-indigo-500 dark:text-indigo-400"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={2}
+          d="M5 15l7-7 7 7"
+        />
+      </svg>
+    ) : (
+      <svg
+        className="w-3 h-3 ml-1 text-indigo-500 dark:text-indigo-400"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={2}
+          d="M19 9l-7 7-7-7"
+        />
+      </svg>
+    );
   };
 
   return (
     <th
       scope="col"
-      className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600"
+      className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors duration-150"
       onClick={() => requestSort(sortKey)}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
       <div className="flex items-center">
         {title}
-        <span className="ml-1">{getSortIndicator()}</span>
+        {getSortIndicator()}
       </div>
     </th>
   );

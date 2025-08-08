@@ -11,6 +11,9 @@ module.exports = {
           700: '#1d4ed8',
         },
       },
+      scrollMargin: {
+        20: "5rem",
+      },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
