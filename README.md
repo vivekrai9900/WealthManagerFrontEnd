@@ -36,7 +36,7 @@ A full-stack application that provides Indian investors with a clear, comprehens
 | Layer     | Tech Used                 |
 |-----------|---------------------------|
 | Frontend  | React.js, Chart.js/Recharts, CSS/Tailwind |
-| Backend   | FastAPI / Node.js / Express |
+| Backend   | FastAPI |
 | Data Store| Static JSON / Excel converted |
 | Deployment| Vercel / Render / Netlify / Railway / Replit |
 
@@ -61,6 +61,16 @@ Returns key insights: total value, top/worst performer, risk level, etc.
 ## 📈 Sample Screenshots
 
 *(Include screenshots or GIFs of each section if available)*
+<img width="1902" height="880" alt="image" src="https://github.com/user-attachments/assets/d954ee62-3580-4327-a251-fca565358740" />
+
+<img width="1908" height="676" alt="image" src="https://github.com/user-attachments/assets/ea770030-d4bf-415b-9b92-21cd20a748f3" />
+
+<img width="1893" height="847" alt="image" src="https://github.com/user-attachments/assets/4cd95cb5-7ef2-4591-9fe6-ef9b240da643" />
+
+<img width="1897" height="874" alt="image" src="https://github.com/user-attachments/assets/68492855-f648-43e2-8c85-2d23ecbe0303" />
+
+
+
 
 ---
 
