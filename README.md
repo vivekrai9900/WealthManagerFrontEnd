@@ -1,3 +1,4 @@
+# WealthManagerBackEnd
 # 📊 WealthManager.online – Portfolio Analytics Dashboard
 
 A full-stack application that provides Indian investors with a clear, comprehensive view of their investment portfolios. Designed as part of a full-stack developer intern assignment for WealthManager.online.
@@ -36,7 +37,7 @@ A full-stack application that provides Indian investors with a clear, comprehens
 | Layer     | Tech Used                 |
 |-----------|---------------------------|
 | Frontend  | React.js, Chart.js/Recharts, CSS/Tailwind |
-| Backend   | FastAPI |
+| Backend   | FastAPI|
 | Data Store| Static JSON / Excel converted |
 | Deployment| Vercel / Render / Netlify / Railway / Replit |
 
@@ -61,16 +62,6 @@ Returns key insights: total value, top/worst performer, risk level, etc.
 ## 📈 Sample Screenshots
 
 *(Include screenshots or GIFs of each section if available)*
-<img width="1902" height="880" alt="image" src="https://github.com/user-attachments/assets/d954ee62-3580-4327-a251-fca565358740" />
-
-<img width="1908" height="676" alt="image" src="https://github.com/user-attachments/assets/ea770030-d4bf-415b-9b92-21cd20a748f3" />
-
-<img width="1893" height="847" alt="image" src="https://github.com/user-attachments/assets/4cd95cb5-7ef2-4591-9fe6-ef9b240da643" />
-
-<img width="1897" height="874" alt="image" src="https://github.com/user-attachments/assets/68492855-f648-43e2-8c85-2d23ecbe0303" />
-
-
-
 
 ---
 
@@ -87,8 +78,8 @@ Returns key insights: total value, top/worst performer, risk level, etc.
 
 ## ✅ Working Demo
 
-- 🔗 Live Frontend: [your-frontend-url]
-- 🔗 Live API: [your-backend-url]
+- 🔗 Live Frontend: [[your-frontend-url](https://wealth-manager-front-end-ten.vercel.app/)]
+- 🔗 Live API: [[your-backend-url](https://wealthmanagerbackend.onrender.com)]
 - 📁 Sample Data: [Google Sheet](https://docs.google.com/spreadsheets/d/e/2PACX-1vTEIflXcZ6X-gxHOExxEbZq_i-UscM6HfsZj5tog9pkw6PQfi6E5u4NRRNuKpWTUSfufqkvDjP32NJD/pub?output=xlsx)
 
 ---
@@ -97,12 +88,12 @@ Returns key insights: total value, top/worst performer, risk level, etc.
 
 ```bash
 # Clone the repo
-git clone https://github.com/yourusername/your-repo-name.git
+git clone [https://github.com/yourusername/your-repo-name.git](https://github.com/vivekrai9900/WealthManagerBackEnd.git)
 cd your-repo-name
 
 # Backend
 cd backend
-pip install -r requirements.txt  
+pip install -r requirements.txt 
 uvicorn main:app --reload       
 
 # Frontend
